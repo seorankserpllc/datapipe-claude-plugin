@@ -1,6 +1,6 @@
 # Datapipe
 
-Report on Google Analytics, Google Search Console, Google Ads, Meta Ads, Shopify, HubSpot and the other data sources in your Datapipe projects, and make approved changes in them.
+Report on Google Analytics, Google Search Console, Google Ads, Meta Ads, Shopify, HubSpot and the other data sources in your Datapipe projects, and make the changes you allow in them.
 
 Datapipe connects Claude to the data sources in your projects, such as Google Analytics, Google Search Console, Google Ads, Meta Ads, Shopify and HubSpot. Ask a question and Claude reads live numbers, compares periods, accounts and projects, combines data sources in one answer and checks its figures against the data.
 
