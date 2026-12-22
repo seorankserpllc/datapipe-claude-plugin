@@ -104,7 +104,3 @@ Run the Datapipe GA4 purchase check. Settings: project <name>; GA4 <property>; S
 ```
 
 Suggest running it every Monday: a broken purchase tag skews every campaign decision until someone notices.
-
-## Example
-
-`references/example-report.md` shows a report where tracking broke. Use it for tone and layout, never for numbers.

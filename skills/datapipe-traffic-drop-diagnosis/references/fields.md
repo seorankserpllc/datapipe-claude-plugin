@@ -90,17 +90,3 @@ Check before diagnosing, using last week:
 - GA4 paid channel sessions against Google Ads clicks: between 0.4 and 2.5 times is normal (Microsoft Ads also lands in Paid Search).
 
 Outside those ranges, say plainly that the account or property may not belong to this site (or that another platform shares the channel), show its figures, and don't use it to name the cause. Several accounts in one currency each are fine; never add different currencies.
-
-## Sample data quirks (seen on 2026-12-03)
-
-- GA4 channel totals are identical for any dates (Organic Search 9,790 sessions for every week), so a week-on-week change from channel reads is always zero there. The `date` read does vary: Nov 24–30 sums to 26,418 sessions, Nov 17–23 to 25,803, Oct 27–Nov 2 to 25,309. That's why step 2 takes totals from the daily read; on Sample data, note that the channel table doesn't add up to it.
-- The same day can show different values in reads with different date ranges or dimensions. Compare weeks taken from one read.
-- `date` with `sessionDefaultChannelGroup` returns only the top three channels, and GA4 filters aren't applied.
-- Google Ads `daily` returned Oct 26–Nov 29 when asked for Oct 27–Nov 30: drop the extra day, note the missing one, and compare Google Ads weeks without that weekday. Summed as read, this week is one day short and clicks look 18% down (899 → 736).
-- Search Console query filters aren't applied (the generic query list comes back); keeping only rows that match the brand terms handles it. The brand query is "northwind outfitters".
-- The Google Ads campaigns describe a dental clinic while Search Console describes an outdoor shop, and GA4 Paid Search sessions (4,669 in a week) are about five times Google Ads clicks (876): the same-site check flags it.
-
-## Errors you may see
-
-- "This source has no usable live connection in this project": check `list_sources` to tell "not added" (give the add link) from "needs reconnecting".
-- A Google Ads account the settings name that isn't among the `connections` in `list_fields`: skip the paid branch, list the accounts you can see, and say so.

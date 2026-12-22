@@ -105,15 +105,6 @@ As of 2026-12-03 the production field list for contacts has no record ID and no 
 
 Original source can be changed by hand on a contact, which clears its drill-downs.
 
-## Sample data quirks (Sample project only)
-
-Seen on 2026-12-03; they don't happen with connected accounts:
-
-- The Sample project has no HubSpot data source, so a run there stops at step 1 after reporting spend and platform leads.
-- GA4 ignores `filters` and dates, returns the same eight rows, and `sessionSourceMedium` holds only a medium (`cpc`, `paid_social`), so the GA4 check is skipped.
-- The three ad accounts describe different businesses (a dental practice's Google Ads, an outdoor shop's Meta Ads, a B2B LinkedIn account). Read as the steps say (Meta by date), all report USD: October 2026 gave Google Ads $15,496.59, Meta Ads $31,421.56 (3 campaigns, 271 leads) and LinkedIn Ads $12,984.83.
-- Meta `campaign` read without `date` returns a different set: 8 campaigns in USD, CAD, GBP and EUR with other totals. Keep `date` in the Meta read.
-
 ## Google Sheets (`google-sheets`), optional (checked from code)
 
 One data source is one spreadsheet. Use `list_fields` for the tab's columns. Data rows start at sheet row 2.
@@ -127,9 +118,3 @@ One data source is one spreadsheet. Use `list_fields` for the tab's columns. Dat
 | `google-sheets.row.cells` | the columns the owner allows | Record = sheet row number, 2 or higher. |
 
 Google Ads, Meta Ads and LinkedIn Ads are read-only in Datapipe (`list_change_actions` on the Sample project lists no change actions for them).
-
-## Errors you may see
-
-- "This source has no usable live connection in this project": check `list_sources` to tell "not added" (give the add link) from "needs reconnecting".
-- "More than one account is connected. Choose a connectionId from list_fields."
-- "Choose one HubSpot object per report."

@@ -7,7 +7,7 @@ description: Find pages losing Google search clicks through Datapipe, separate d
 
 Pages lose search clicks for different reasons: the season turned, fewer people search the topic, Google dropped the page from the index, another page on the same site took its searches, competitors outranked it, or a weaker title stopped earning the click. Only some of those call for a refresh, and refreshing or pruning before knowing which one wastes the work or removes a page that still earns its keep. This job finds the pages that lost meaningful clicks, gives each one cause in a fixed order with the evidence, proposes one change per page for approval, and keeps a log so the next run can judge whether last month's refreshes worked.
 
-Before the first tool call, read `references/datapipe-tools.md`. It covers choosing the project, reading safely and proposing changes. Field IDs, URL matching and the Sample data quirks are in `references/fields.md`.
+Before the first tool call, read `references/datapipe-tools.md`. It covers choosing the project, reading safely and proposing changes. Field IDs and URL matching are in `references/fields.md`.
 
 ## Settings
 
@@ -98,7 +98,3 @@ Run the Datapipe content decay check. Settings: project <name>; Search Console <
 ```
 
 Suggest running it monthly, on the first Wednesday: decline shows over weeks, not days, and refreshes need a month of data to judge.
-
-## Example
-
-`references/example-report.md` shows a complete report on example data, including a logged refresh's verdict. Use it for tone and layout, never for numbers.

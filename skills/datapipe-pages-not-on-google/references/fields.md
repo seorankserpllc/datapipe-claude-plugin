@@ -57,7 +57,7 @@ One row per URL. Put the URLs, one per line (1 to 100), in a single exact filter
   "inspection.indexStatusResult.lastCrawlTime", "inspection.indexStatusResult.googleCanonical",
   "inspection.indexStatusResult.userCanonical"],
  "metrics": [],
- "filters": [{"field": "inspection.inspectionUrl", "operator": "eq", "value": "https://www.example.com/blog/a/\nhttps://www.example.com/blog/b/"}],
+ "filters": [{"field": "inspection.inspectionUrl", "operator": "eq", "value": "<site>/blog/a/\n<site>/blog/b/"}],
  "start": "2026-11-30", "end": "2026-11-30"}
 ```
 
@@ -100,16 +100,3 @@ Normalize every URL the same way before matching: lowercase the host, drop the q
 ## Same-site check
 
 Before diagnosing, check that WordPress and Search Console describe the same site: the WordPress post URLs' host should match the property (or the `sc-domain:` domain), and at least one post should appear among the Search Console pages. If neither holds, stop and say the WordPress site and the Search Console property may be different sites, naming both. Diagnosing unrelated sources would put every post in "Not indexed".
-
-## Sample data quirks (seen on 2026-12-03)
-
-- Search Console `web` works normally: 26 pages of a fictional outdoor shop (`https://www.example.com/...`), clicks and impressions by page and query.
-- URL Inspection returns eight fixed placeholder rows whatever URLs you ask for: other URLs than requested, verdicts like `PASS` in every field and people's names as canonicals. That's why step 3 keeps only rows for URLs you asked for. On Sample data, say the inspection evidence isn't available and leave those posts as "no impressions, not inspected".
-- A `searchFilters` read filtered to `/blog/` returned eight placeholder rows: bare paths instead of full URLs, and pages outside `/blog/`. Keep only rows whose page matches the filter; if rows outside it come back, the filter wasn't applied: read unfiltered and filter the rows yourself.
-- `page` with `query`, unfiltered, works normally (34 rows for Nov 3–30), and every Sample page has impressions, so nothing reaches URL Inspection. A query read filtered to one page returns the same generic query list as the whole site; if the queries' clicks add up to more than the page's clicks, the filter wasn't applied: treat the page's queries as unavailable.
-- WordPress and PageOptimized aren't in the Sample project.
-
-## Errors you may see
-
-- "This source has no usable live connection in this project": check `list_sources` to tell "not added" (give the add link) from "needs reconnecting".
-- "Google's URL Inspection quota was reached": report the posts not inspected; don't retry in the same run.

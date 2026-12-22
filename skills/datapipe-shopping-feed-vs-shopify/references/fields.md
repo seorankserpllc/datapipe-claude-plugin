@@ -104,8 +104,3 @@ Check that every row's `location.id` is the one you asked for. In the Sample dat
 - Google Sheets `google-sheets.row.append` for the log row. Use `list_fields` for the tab's columns and `list_change_actions` for the exact fields. Never write formulas.
 
 All of these are switched off in the Sample project and it's read-only anyway: show what you would propose instead.
-
-## Errors you may see
-
-- A source that isn't in the project returns "This source has no usable live connection in this project." Check `list_sources` to tell "not added" (give `https://trydatapipe.com/app/connections?source=merchant-center`) from "needs reconnecting".
-- "Merchant Center can't be read from Datapipe right now" is a temporary Google-side problem: report it and stop the comparison for this run.

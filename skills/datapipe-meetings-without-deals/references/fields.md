@@ -108,9 +108,3 @@ Every field in one call must come from the same dataset, or the read fails with 
 | `pipedrive.person.note` | Person ID | `content`: the note text, written as the connected user. |
 
 `pipedrive.person.create`, `pipedrive.person.fields` and `pipedrive.deal.owner` also exist, but this job leaves new people, added addresses and owners to the team, because a wrong merge or address is hard to undo.
-
-## Errors you may see
-
-- "This source has no usable live connection in this project": the source isn't added or needs reconnecting. Use `list_sources` to tell "not added" (give `https://trydatapipe.com/app/connections?source=calendly` or `…?source=pipedrive`) from `needs_reconnect`.
-- "Reconnect Calendly with the read permissions for this report": the Calendly user needs reconnecting; organization role and plan can also limit what it returns.
-- "Pipedrive refused this change": the connected Pipedrive user can't edit that record, or the owner hasn't allowed changes on the Changes page.

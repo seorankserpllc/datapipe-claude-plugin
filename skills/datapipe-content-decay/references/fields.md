@@ -27,7 +27,7 @@ For the queries behind each page, read `page` and `query` together, unfiltered, 
 ```json
 {"project": "<project>", "source": "search-console", "level": "web",
  "dimensions": ["query", "request.dimensionFilters"], "metrics": ["clicks", "impressions", "position"],
- "searchFilters": [{"dimension": "page", "operator": "equals", "expression": "https://www.example.com/collections/hiking-boots"}],
+ "searchFilters": [{"dimension": "page", "operator": "equals", "expression": "<site>/collections/hiking-boots"}],
  "start": "2026-11-03", "end": "2026-11-30"}
 ```
 
@@ -82,16 +82,3 @@ Pages use `pages.` with the same names.
 ## Matching URLs
 
 Normalize before matching: lowercase the host, drop the query string and fragment, and compare with and without the trailing slash. GA4 landing pages are paths: compare them with the path of the Search Console URL. Before going further, check that the sources describe one site: the WordPress links' host should match the Search Console pages, and GA4 should have a landing page for at least one of the top ten Search Console pages. If not, stop that comparison and name both sources.
-
-## Sample data quirks (seen on 2026-12-03)
-
-- Search Console by page works normally: 26 pages of a fictional outdoor shop. Nov 3–30 against Oct 6–Nov 2, every page with 100+ clicks gained clicks, so a Sample run finds no candidates.
-- `page` with `query`, unfiltered, works normally (34 rows for Nov 3–30). A query read filtered to one page returns the site-wide query list (clicks larger than the page's own), so the rule above treats those queries as unavailable.
-- URL Inspection returns eight fixed placeholder rows whatever URLs you ask for; keeping only requested URLs leaves nothing to use.
-- GA4 ignores filters and returns eight fixed landing page rows with a different channel on each; keeping only Organic Search rows leaves the home page.
-- WordPress and Google Sheets aren't in the Sample project.
-
-## Errors you may see
-
-- "This source has no usable live connection in this project": check `list_sources` to tell "not added" (give the add link) from "needs reconnecting".
-- A refresh log the settings name while Google Sheets isn't in the project: run without the log, say the earlier-change verdicts couldn't be read, and use WordPress modified dates and `list_change_requests` for "changed recently".

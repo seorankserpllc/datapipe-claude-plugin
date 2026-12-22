@@ -108,7 +108,3 @@ Run the Datapipe WooCommerce vs Stripe refund check. Settings: project <name>; W
 ```
 
 Suggest running it every Monday: a refund promised but never sent should reach someone within a week.
-
-## Example
-
-`references/example-report.md` shows a complete report on example data. Use it for tone and layout, never for numbers.

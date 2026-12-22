@@ -57,7 +57,7 @@ Dates are in Pacific time; end three days ago. A range can be at most 120 days, 
  "start": "2026-09-02", "end": "2026-11-30"}
 ```
 
-`page` is a full URL (`https://www.example.com/blog/winter-layering-guide`). Google returns the top rows, not every page; if the result looks cut off, read again filtered to the matched URLs with `searchFilters` (`page`, `includingRegex`, the matched paths joined with `|`, up to 4,096 characters) and `request.dimensionFilters` in the dimensions.
+`page` is a full URL (`<site>/blog/winter-layering-guide`). Google returns the top rows, not every page; if the result looks cut off, read again filtered to the matched URLs with `searchFilters` (`page`, `includingRegex`, the matched paths joined with `|`, up to 4,096 characters) and `request.dimensionFilters` in the dimensions.
 
 **Sample project quirk** (2026-12-03): with `searchFilters`, the Sample data ignores the filter and returns paths instead of full URLs. Normalize both to the path before matching.
 
@@ -68,7 +68,7 @@ Dates are in Pacific time; end three days ago. A range can be at most 120 days, 
 | Wording appears once | `$9 per user per month` | `$12 per user per month` |
 | Wording appears twice | `costs $9 per user per month` and `at $9 per user per month, billed` | the same with `$12` |
 | Sentence start | `Over 150 templates are` | `More than 300 templates are` |
-| Old link | `href="https://www.example.com/plans-2025/"` | `href="https://www.example.com/pricing/"` |
+| Old link | `href="<site>/plans-2025/"` | `href="<site>/pricing/"` |
 | Grammar breaks | the whole sentence | the rewritten sentence, marked edited sentence |
 
 Copy `find` from `Content (raw)` character for character. A replacement whose `find` doesn't appear exactly once is refused, which is the protection you want: never switch `match` to every match.
@@ -81,9 +81,3 @@ Copy `find` from `Content (raw)` character for character. A replacement whose `f
 | `bing-webmaster.url.batch` | `urls`, one per line, up to 100 | Bing confirms receipt, not a crawl; each URL uses daily quota. |
 | `google-sheets.row.cells` | the columns the owner allows | Record is the sheet row number (2 or higher). Formulas are never written. |
 | `google-sheets.row.append` | the columns the owner allows | Record `new`; adds after the last row of the table. |
-
-## Errors you may see
-
-- "This source has no usable live connection in this project": check `list_sources` to tell "not added" (give the add link) from "needs reconnecting".
-- "Give postSearch as text or a link of up to 1,000 characters."
-- "Use a range of at most 120 inclusive days."

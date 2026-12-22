@@ -111,7 +111,3 @@ Run the Datapipe cash coverage check. Settings: project <name>; Stripe <account>
 ```
 
 Suggest running it every Monday morning, after the bank balance in the plan is updated.
-
-## Example
-
-`references/example-report.md` shows a complete report on example data. Use it for tone and layout, never for numbers.

@@ -84,7 +84,3 @@ Use `list_change_actions` for the exact fields in the customer's project; change
 ## Changes in Google Ads
 
 `list_change_actions` on the Sample project lists Google Ads as "Read-only: Datapipe has no change actions for this data source." Bids, budgets, keywords and negatives are changed in Google Ads by the account owner.
-
-## Errors you may see
-
-- A source that isn't in the project: "This source has no usable live connection in this project." Check `list_sources` to tell "not added" (give `https://trydatapipe.com/app/connections?source=<id>`) from "needs reconnecting".

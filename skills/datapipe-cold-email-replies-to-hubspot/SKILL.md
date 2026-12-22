@@ -111,7 +111,3 @@ Run the Datapipe cold email replies to HubSpot check. Settings: project <name>; 
 ```
 
 Suggest running it every morning: an interested reply cools within a day.
-
-## Example
-
-`references/example-report.md` shows a complete report on example data. Use it for tone and layout, never for numbers.

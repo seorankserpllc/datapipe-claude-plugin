@@ -7,7 +7,7 @@ description: Find why WordPress posts don't show on Google through Datapipe. URL
 
 A post can be missing from Google for very different reasons: Google never indexed it, a noindex or canonical sends Google elsewhere, it's thin or out of date, it shows for a different search than the one it was written for, or it's indexed and simply outranked. Each cause has a different fix, and the usual mistake is the wrong one: rewriting a post that only needs links, or retitling a post that carries a noindex. URL Inspection says what Google did with a post, the site audit says what's on and around it, WordPress says when it was last touched, and Search Console says which searches it shows for. Checked in a fixed order, they give each post exactly one cause.
 
-Before the first tool call, read `references/datapipe-tools.md`. It covers choosing the project, reading safely and proposing changes. Field IDs, URL matching and the Sample data quirks are in `references/fields.md`.
+Before the first tool call, read `references/datapipe-tools.md`. It covers choosing the project, reading safely and proposing changes. Field IDs and URL matching are in `references/fields.md`.
 
 ## Settings
 
@@ -105,7 +105,3 @@ Run the Datapipe not-on-Google check. Settings: project <name>; Search Console <
 ```
 
 Suggest running it every Wednesday: Search Console settles after two days, and indexing changes take days to show.
-
-## Example
-
-`references/example-report.md` shows a complete weekly report on example data. Use it for tone and layout, never for numbers.

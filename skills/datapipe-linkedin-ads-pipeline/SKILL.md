@@ -109,7 +109,3 @@ Run the Datapipe LinkedIn Ads pipeline review. Settings: project <name>; LinkedI
 ```
 
 Suggest running it monthly, on the 2nd: leads need weeks to become opportunities, and a monthly run catches a broken sync before a quarter of leads is lost.
-
-## Example
-
-`references/example-report.md` shows a complete review on example data. Use it for tone and layout, never for numbers.

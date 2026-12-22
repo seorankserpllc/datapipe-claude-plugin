@@ -114,7 +114,3 @@ Run the Datapipe paid vs organic check. Settings: project <name>; Google Ads <ac
 ```
 
 Suggest running it monthly, on the 2nd: tests need weeks to read, and a monthly run catches new candidates and closes finished tests.
-
-## Example
-
-`references/example-report.md` shows a complete report on example data, including a running test's verdict. Use it for tone and layout, never for numbers.

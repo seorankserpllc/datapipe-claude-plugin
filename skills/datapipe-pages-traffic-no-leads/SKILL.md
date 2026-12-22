@@ -119,7 +119,3 @@ Run the Datapipe pages with traffic but no leads check. Settings: project <name>
 ```
 
 Suggest running it monthly, on the 4th: a lead rate needs a month of visits, and edits need 28 days before they can be read.
-
-## Example
-
-`references/example-report.md` shows a complete report on example data. Use it for tone and layout, never for numbers.

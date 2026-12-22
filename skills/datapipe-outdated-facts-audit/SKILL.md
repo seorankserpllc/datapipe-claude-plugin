@@ -109,7 +109,3 @@ Run the Datapipe outdated facts audit. Settings: project <name>; WordPress <site
 ```
 
 Suggest running it monthly on the 5th, and straight after any row in the sheet changes: new posts and new facts both arrive over the month.
-
-## Example
-
-`references/example-report.md` shows a complete report on example data. Use it for tone and layout, never for numbers.

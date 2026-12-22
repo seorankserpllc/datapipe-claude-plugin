@@ -100,9 +100,3 @@ Metadata values are text: compare `"9101"` with the deal ID as text, trimmed.
 - `pipedrive.deal.activity`: record is the deal ID; fields `subject`, `type` (activity type key such as `task` or `call`), `due_date`, `note`. Assigned to the connected Pipedrive user; no attendees, so nobody gets an invitation.
 - `pipedrive.deal.note`: record is the deal ID; field `content`. Written as the connected user; followers may see it.
 - `stripe.metadata.update`: record `in_…`; fields `metadata_key`, `metadata_change` (`set` or `remove`), `metadata_value`. Other keys, the amount and the status stay as they are.
-
-## Errors you may see
-
-- A source that isn't in the project returns "This source has no usable live connection in this project." Check `list_sources`: not listed means not added (give `https://trydatapipe.com/app/connections?source=pipedrive` or `?source=stripe`), listed with `needs_reconnect` means reconnect.
-- "Reconnect Pipedrive to grant …": the sign-in lacks a permission that dataset needs; say which dataset and skip only the steps that need it.
-- "Pipedrive's request budget was reached": stop the Pipedrive reads, report it, and finish with what was read.

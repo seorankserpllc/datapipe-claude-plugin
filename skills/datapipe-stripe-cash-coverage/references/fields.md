@@ -95,8 +95,3 @@ A plan with several `opening_balance` rows: use the one with the latest date and
 - `google-sheets.row.cells`: record is the row number Google Sheets shows (2 or higher). Changes only the columns the owner allows; refuses cells holding formulas, protected or merged cells. Datapipe reads the row again just before the change.
 - `google-sheets.row.append`: record `new`; adds a row after the last row of the table starting in row 1. Formulas are never written.
 - `stripe.metadata.update`: record `in_…`; fields `metadata_key`, `metadata_change` (`set` or `remove`), `metadata_value`. Other keys, amounts and statuses stay as they are. Apps that read metadata may react.
-
-## Errors you may see
-
-- A source that isn't in the project returns "This source has no usable live connection in this project." Check `list_sources` to tell "not added" (not listed: give `https://trydatapipe.com/app/connections?source=stripe` or `?source=google-sheets`) from "needs reconnecting".
-- "Choose fields from one Stripe resource per report": split invoice and payout fields into separate calls.

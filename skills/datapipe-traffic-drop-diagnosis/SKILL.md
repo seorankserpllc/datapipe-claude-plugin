@@ -7,7 +7,7 @@ description: Find out why website traffic dropped through Datapipe. Compare GA4 
 
 When sessions fall, the first guess is usually SEO, and the first fix is often aimed at the wrong channel. Three sources answer the question between them: GA4 shows which channel lost the visits, Search Console shows whether Google searches and clicks fell too, and Google Ads shows whether paid clicks stopped. A drop that only GA4 sees points to tracking. Compared over matching complete weeks, in a fixed order, they turn "traffic is down" into one likely cause, the evidence for it and the checks that would confirm it, drafted for the owner to review before anyone tells a client.
 
-Before the first tool call, read `references/datapipe-tools.md`. It covers choosing the project and reading safely. Field IDs, the brand split and the Sample data quirks are in `references/fields.md`.
+Before the first tool call, read `references/datapipe-tools.md`. It covers choosing the project and reading safely. Field IDs and the brand split are in `references/fields.md`.
 
 ## Settings
 
@@ -95,7 +95,3 @@ Run the Datapipe traffic drop check. Settings: project <name>; GA4 <property>; S
 ```
 
 Suggest running it every Wednesday, so "this week" is Monday to Sunday: a drop caught in its first week is far easier to explain and fix.
-
-## Example
-
-`references/example-report.md` shows a report where paid search stopped. Use it for tone and layout, never for numbers.

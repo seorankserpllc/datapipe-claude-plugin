@@ -63,7 +63,3 @@ Before sorting, check that the two sources describe the same business: at least 
 
 - **Google Sheets** (`google-sheets`): the test sheet. Use `list_fields` to find the tab and its columns, and `list_change_actions` for the append action's fields.
 - **Asana** (`asana`): tasks. Use `list_change_actions` for the create action's fields.
-
-## Errors you may see
-
-- A source that isn't in the project returns "This source has no usable live connection in this project." Check `list_sources` to tell "not added" (not listed: give the add link) from "needs reconnecting" (listed with `needs_reconnect`).

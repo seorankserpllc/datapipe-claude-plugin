@@ -82,8 +82,3 @@ Each tab is a dataset `sheet:<sheet ID>` with columns `sheet:<sheet ID>:<positio
 - `hubspot.company.fields`: sets company properties the owner picked on the Changes page; record is the company ID. `list_change_actions` names the allowed properties (for example `health_status`, `health_reason`). A dropdown accepts only its options.
 - `asana.task.create`: record `new`; fields include `name`, `notes`, `due_on` and `assignee` (a numeric Asana user ID, or empty).
 - `google-sheets.row.append`: one history row; column A needs a text header. Never write formulas.
-
-## Errors you may see
-
-- "This source has no usable live connection in this project": check `list_sources` and give the add link, such as `https://trydatapipe.com/app/connections?source=stripe` (or `posthog`, `zendesk`, `hubspot`).
-- PostHog legacy reports: "PostHog no longer supports /query for third-party connectors" means the setting points at an old report; choose the saved insight instead.

@@ -105,7 +105,3 @@ Run the Datapipe won deals vs invoices check. Settings: project <name>; Pipedriv
 ```
 
 Suggest running it every Monday: a deal won and never billed should reach finance within a week.
-
-## Example
-
-`references/example-report.md` shows a complete report on example data. Use it for tone and layout, never for numbers.

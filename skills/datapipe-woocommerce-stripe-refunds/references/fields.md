@@ -118,8 +118,3 @@ Only for charges without the order key: `payment_intent.id`, `payment_intent.met
 
 - `woocommerce.order.comment`: record is the numeric order ID; fields `note` and `visibility` (`private` for staff only, `customer` emails the customer immediately). Notes can't be edited afterwards. Switched off in the Sample project.
 - `google-sheets.row.append`: record `new`; adds a row after the table in the exceptions tab. Formulas are never written.
-
-## Errors you may see
-
-- A source that isn't in the project returns "This source has no usable live connection in this project." Check `list_sources`: not listed means not added (give `https://trydatapipe.com/app/connections?source=stripe`), listed with `needs_reconnect` means reconnect.
-- "Use a range of at most 120 inclusive days": split the read.

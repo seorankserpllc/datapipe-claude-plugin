@@ -8,7 +8,7 @@ Dates are in Pacific time. Google returns the top rows, not a full export, and h
 
 | Field ID | Meaning |
 |---|---|
-| `page` | The full URL that ranked, such as `https://www.example.com/pricing/` |
+| `page` | The full URL that ranked, such as `<site>/pricing/` |
 | `query` | The search (for the top ten queries of a reviewed page) |
 | `clicks` | Organic search clicks |
 | `impressions` | Impressions |
@@ -25,7 +25,7 @@ Queries for one page: add `request.dimensionFilters` to the dimensions and pass 
 ```json
 {"project": "<project>", "source": "search-console", "level": "web",
  "dimensions": ["query", "request.dimensionFilters"], "metrics": ["clicks", "impressions", "position"],
- "searchFilters": [{"dimension": "page", "operator": "equals", "expression": "https://www.example.com/pricing/"}],
+ "searchFilters": [{"dimension": "page", "operator": "equals", "expression": "<site>/pricing/"}],
  "start": "2026-11-03", "end": "2026-11-30"}
 ```
 
@@ -71,9 +71,9 @@ GA4 allows one filter list per read; filter on the event name (the bigger cut) a
 
 | Source | Raw | Normalized |
 |---|---|---|
-| Search Console | `https://www.example.com/Pricing/?ref=nav` | `/pricing` |
+| Search Console | `<site>/Pricing/?ref=nav` | `/pricing` |
 | GA4 | `/pricing` | `/pricing` |
-| Search Console | `https://www.example.com/` | `/` |
+| Search Console | `<site>/` | `/` |
 
 Before matching, keep only Search Console URLs on the site host. If fewer than 5 of the 20 Search Console pages with the most clicks have a GA4 organic row after normalizing, stop and say the two properties may belong to different sites (or GA4 tracks another host), naming both.
 
@@ -113,8 +113,3 @@ Check that `link` matches the Search Console URL before reviewing; two items can
 | `wordpress.page.replace`, `wordpress.post.replace` | Replace exact text | `find` exactly as stored (HTML included), `replace`, `match` `one`. Refused if the text appears more than once. A published item updates at once. |
 | `wordpress.page.update`, `wordpress.post.update` | Title | Only the fields the owner allows. |
 | `google-sheets.row.append` | Edit log row | Record `new`; formulas are never written. |
-
-## Errors you may see
-
-- "This source has no usable live connection in this project": check `list_sources` to tell "not added" (give the add link) from "needs reconnecting".
-- "Google Analytics needs 1–10 metrics and at most 9 dimensions per query."

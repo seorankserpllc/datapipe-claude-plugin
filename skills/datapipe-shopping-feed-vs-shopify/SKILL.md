@@ -114,7 +114,3 @@ Run the Datapipe Shopping feed vs Shopify check. Settings: project <name>; Merch
 Fill in what the run settled and leave the rest as the placeholder, saying what settles it (for example the ID format, once Merchant Center is added).
 
 Suggest running it daily in the morning: a wrong price or stock status can get a product limited the same day.
-
-## Example
-
-`references/example-report.md` shows a report on example data. Use it for tone and layout, never for numbers.

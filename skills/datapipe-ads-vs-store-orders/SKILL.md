@@ -114,7 +114,3 @@ Run the Datapipe ads vs store orders check. Settings: project <name>; Google Ads
 ```
 
 Suggest running it monthly on the 2nd, after the month's orders are complete.
-
-## Example
-
-`references/example-report.md` shows a complete report on example data. Use it for tone and layout, never for numbers.

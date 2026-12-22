@@ -95,7 +95,3 @@ Run the Datapipe promotion stock check. Settings: project <name>; Shopify <store
 If the plan was pasted, leave the plan sheet as the placeholder with the Google Sheets add link (a scheduled run needs the sheet), and take the column letters from the pasted order for the person to confirm.
 
 Suggest running it daily in the morning while a launch is within 21 days: stock can sell through between weekly checks.
-
-## Example
-
-`references/example-report.md` shows a report on example data. Use it for tone and layout, never for numbers.

@@ -7,7 +7,7 @@ description: Compare Google, Meta and LinkedIn Ads spend with HubSpot contacts t
 
 Each ad platform counts its own form fills, so the one with the cheapest leads looks best even when sales marks most of them unqualified. The answer sits in the CRM: how many of each platform's new contacts became marketing-qualified, sales-qualified or customers once sales had time to work them. Divide each platform's spend by those counts for one complete month of new contacts and the ranking often flips. Two checks keep it honest: leads nobody has worked yet aren't bad leads, and GA4 lead events by source confirm that HubSpot credits the right platform.
 
-Before the first tool call, read `references/datapipe-tools.md`. It covers choosing the project, reading safely and proposing changes, and every step below depends on it. Field IDs, HubSpot values and Sample data quirks are in `references/fields.md`.
+Before the first tool call, read `references/datapipe-tools.md`. It covers choosing the project, reading safely and proposing changes, and every step below depends on it. Field IDs and HubSpot values are in `references/fields.md`.
 
 ## Settings
 
@@ -110,7 +110,3 @@ Run the Datapipe qualified leads by channel check. Settings: project <name>; Goo
 ```
 
 Suggest running it monthly on the 2nd: each run judges the month that ended at least 30 days earlier.
-
-## Example
-
-`references/example-report.md` shows a complete report on example data. Use it for tone and layout, never for numbers.

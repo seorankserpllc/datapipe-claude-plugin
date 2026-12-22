@@ -80,8 +80,3 @@ Filter rows by `created_at` yourself: the read is meant to cover the dates asked
 - Column reads leave out blank rows, and a tab over 20,000 rows is refused. To get true row numbers for a change, read the spreadsheet once with the `values` field (one result per tab, every row including blank ones), count from row 1, and find the row by its SKU and launch date.
 
 Changes: `google-sheets.row.cells` updates cells on one row. The record is the row number (2 or higher; row 1 is the header). Field IDs are a kind and a column letter, such as `text.F` for a text value in column F; `list_change_actions` lists the exact ones the owner allowed. Never write formulas. Dropdown columns accept only their listed values, so the hold wording must match an option if the status column is a dropdown.
-
-## Errors you may see
-
-- "This source has no usable live connection in this project": check `list_sources`; for a missing sheet give `https://trydatapipe.com/app/connections?source=google-sheets`.
-- "The approved worksheet or columns changed": the sheet's headers moved since the owner allowed changes. Report it; the owner reloads the fields on the Changes page.

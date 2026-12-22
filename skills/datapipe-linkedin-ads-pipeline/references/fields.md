@@ -105,7 +105,3 @@ The read returns every member of every campaign (no date filter at Salesforce), 
 ## Google Sheets (`google-sheets`), optional
 
 The log tab. Use `list_fields` for its columns and `list_change_actions` for `google-sheets.row.append`. Never write formulas.
-
-## Errors you may see
-
-- A source that isn't in the project: "This source has no usable live connection in this project." Check `list_sources` to tell "not added" (give `https://trydatapipe.com/app/connections?source=salesforce`) from "needs reconnecting".

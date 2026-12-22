@@ -101,7 +101,3 @@ Run the Datapipe Google Ads CPC check. Settings: project <name>; Google Ads <acc
 ```
 
 Suggest running it every Tuesday: the week before has settled by then, and rising costs compound week after week.
-
-## Example
-
-`references/example-report.md` shows a report with two flagged campaigns. Use it for tone and layout, never for numbers.

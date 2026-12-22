@@ -105,7 +105,3 @@ Run the Datapipe customer health score. Settings: project <name>; Stripe <accoun
 ```
 
 Suggest running it every Monday morning: usage and payments shift week to week, and early warning is the point.
-
-## Example
-
-`references/example-report.md` shows a report on example data. Use it for tone and layout, never for numbers.

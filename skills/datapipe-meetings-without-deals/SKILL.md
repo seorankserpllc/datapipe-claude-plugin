@@ -102,7 +102,3 @@ Run the Datapipe booked meetings without a deal check. Settings: project <name>;
 ```
 
 Suggest running it every Monday morning, before the weekly sales meeting: last week's meetings need a deal before the team forgets them.
-
-## Example
-
-`references/example-report.md` shows a complete report on example data. Use it for tone and layout, never for numbers.
