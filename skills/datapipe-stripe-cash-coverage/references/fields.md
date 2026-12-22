@@ -1,8 +1,6 @@
 # Fields for this job
 
-Checked on 2026-12-03. Call `list_fields` at the start of each run anyway and follow what it returns.
-
-The "Sample project" has neither Stripe nor Google Sheets, so no live read was possible. Stripe field IDs below come from `list_fields` (Datapipe lists them without a connection); how they're read (date filter, units, limits) was checked in the production read code. The Google Sheets layout was checked from the production code only.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## Limits that apply to every read
 
@@ -71,10 +69,10 @@ Stripe's docs note that some payouts that fail first show as `paid` and change t
  "start": "2026-12-03", "end": "2026-12-03"}
 ```
 
-Quirks from the read code:
+Good to know:
 
 - Column reads drop blank rows, so a row's position in the result is not its Sheet row number when the tab has blank rows. Before proposing a cell change, read the spreadsheet once with the `values` field (dataset `account`, one result per tab, every row including blank ones) and count from row 1, then match the row by its date, label and amount.
-- Column reads (`sheet:<sheetId>:<column>`) return numbers unformatted and dates as text in the cell's own date format (from code: `valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=FORMATTED_STRING`). Read dates as written (`2026-12-01`, `12/1/2026`) and say which format you assumed if day and month could be swapped. A date column formatted as a plain number comes back as a Google Sheets serial day (days since 1899-12-30, so `46357` is 2026-12-01): convert it. `list_fields` may show a date column as a metric. The `values` field (dataset `account`) returns every cell as the text the Sheet shows, dates included.
+- Column reads (`sheet:<sheetId>:<column>`) return numbers unformatted and dates as text in the cell's own date format (`valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=FORMATTED_STRING`). Read dates as written (`2026-12-01`, `12/1/2026`) and say which format you assumed if day and month could be swapped. A date column formatted as a plain number comes back as a Google Sheets serial day (days since 1899-12-30, so `46357` is 2026-12-01): convert it. `list_fields` may show a date column as a metric. The `values` field (dataset `account`) returns every cell as the text the Sheet shows, dates included.
 - Dates don't filter Sheets reads, but `start` and `end` are required: use today for both.
 
 ### Expected plan layout
@@ -90,7 +88,7 @@ One row per line, headers in row 1. This is the layout the use case page describ
 
 A plan with several `opening_balance` rows: use the one with the latest date and say so.
 
-## Change actions (from the production code)
+## Change actions
 
 - `google-sheets.row.cells`: record is the row number Google Sheets shows (2 or higher). Changes only the columns the owner allows; refuses cells holding formulas, protected or merged cells. Datapipe reads the row again just before the change.
 - `google-sheets.row.append`: record `new`; adds a row after the last row of the table starting in row 1. Formulas are never written.

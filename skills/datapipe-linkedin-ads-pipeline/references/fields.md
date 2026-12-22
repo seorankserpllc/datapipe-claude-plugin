@@ -1,6 +1,6 @@
 # Fields for this job
 
-Checked against Datapipe on 2026-12-03. LinkedIn Ads was read live on the Sample project. Salesforce and Google Sheets aren't in the Sample project; their datasets, inputs and change actions were checked in the production code only (`lib/salesforce-datasets.ts`, `lib/connect/salesforce-reports.ts`, `lib/write-actions.ts`). Call `list_fields` at the start of each run anyway and follow what it returns.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## LinkedIn Ads (`linkedin`), dataset `campaign_daily`
 
@@ -45,7 +45,7 @@ What the Sample project returned for Sep 4–Dec 2, 2026 (Sample data, ad accoun
 
 Current campaigns, not filtered by dates (pass the window anyway): `campaigns.id`, `campaigns.name`, `campaigns.status` (`ACTIVE`, `PAUSED`…), `campaigns.objective`, `campaigns.campaign_group_name`, `campaigns.cost_type` (`CPM`, `CPC`, `CPV`). Pass `metrics: []`. In the Sample project the video campaign is `PAUSED`.
 
-## Salesforce (`salesforce`), checked in code only
+## Salesforce (`salesforce`)
 
 All Salesforce datasets return current records and ignore report dates (pass the window anyway). Record sharing and field permissions apply. Amounts are whole currency units in the record's or organization's currency and are never converted. `CreatedDate` keeps Salesforce's offset, which the API returns as UTC (`2026-09-03T15:20:00.000+0000`).
 
@@ -93,7 +93,7 @@ The read returns every member of every campaign (no date filter at Salesforce), 
 
 `tasks_activity.Subject`, `tasks_activity.WhatId` (the opportunity), `tasks_activity.IsClosed`, `tasks_activity.ActivityDate`.
 
-### Change actions (from `lib/write-actions.ts`)
+### Change actions
 
 - `salesforce.record.task`: fields `Subject` (up to 255 characters), `Description`, `ActivityDate` (due date). The record must be a contact (`003`), lead (`00Q`), account (`001`), opportunity (`006`) or case (`500`). The task is owned by the connected Salesforce user; Datapipe sends no email.
 - `salesforce.record.owner`: field `OwnerId` (a `005…` user with a full Salesforce license). The record can be a contact, account, opportunity, lead, case or task. Assignment rules don't run, and the new owner may get Salesforce notifications.

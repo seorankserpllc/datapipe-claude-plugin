@@ -1,6 +1,6 @@
 # Fields for this job
 
-Checked against Datapipe on 2026-12-03 (Google Ads and GA4 live on the Sample project; Asana from the production code only). Call `list_fields` at the start of each run anyway and follow what it returns; if an ID below has changed, use the new one and mention it in the data notes.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## Google Ads (`google-ads`), dataset `campaigns`
 
@@ -71,9 +71,7 @@ Days follow the GA4 property time zone, which Datapipe doesn't return; mention i
 
 In the Sample project, GA4 returns online-store campaigns ("Brand – Search – US", "Spring sale – Prospecting", …) that match none of the Google Ads campaign names, under both `sessionGoogleAdsCampaignName` and `sessionCampaignName`. That's the case step 4 covers: say the GA4 property may belong to another site and skip engagement. Also, `sessionSourceMedium` there returns only a medium (`cpc`, `organic`), so don't rely on it to identify Google traffic.
 
-## Asana (`asana`), optional (checked in code only)
-
-Not in the Sample project. Confirmed in the production code:
+## Asana (`asana`), optional
 
 - Read dataset `tasks`: `tasks.gid`, `tasks.name`, `tasks.notes`, `tasks.due_on`, `tasks.completed`, `tasks.modified_at`. Current tasks of the connected project; report dates are ignored but `start` and `end` are still required.
 - Change `asana.task.create`: fields `name`, `notes` (plain text), `due_on`, `assignee` (Asana user ID); record `new`. The task lands in the project's first section, and an assignee is notified.

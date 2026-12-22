@@ -1,6 +1,6 @@
 # Fields for this job
 
-Checked with `list_fields` and `query_data` on the Sample project on 2026-12-03. Call `list_fields` at the start of each run anyway and follow what it returns; if an ID below has changed, use the new one and mention it in the data notes.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## GA4 (`ga4`), dataset `property`
 

@@ -1,6 +1,6 @@
 # Fields for this job
 
-Checked on 2026-12-03. The dataset and field IDs below come from `list_fields` on Datapipe. Neither Calendly nor Pipedrive is in the Sample project, so no rows could be read there: the read behavior (time zones, selection, limits) and the change actions were checked in Datapipe's production code and are marked "from code". Call `list_fields` at the start of each run anyway and follow what it returns; if an ID below has changed, use the new one and mention it in the data notes.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## Calendly (`calendly`)
 
@@ -8,7 +8,7 @@ Each Calendly connection is one user. When the project has several, pass `connec
 
 ### Dataset `scheduled_events`
 
-Events involving the connected user whose **start time** falls in the requested UTC days, active and canceled (from code: Datapipe asks Calendly for `min_start_time` = start day 00:00 UTC and `max_start_time` = end day 23:59:59 UTC). A rescheduled meeting is one canceled event plus the new event.
+Events involving the connected user whose **start time** falls in the requested UTC days, active and canceled (Datapipe asks Calendly for `min_start_time` = start day 00:00 UTC and `max_start_time` = end day 23:59:59 UTC). A rescheduled meeting is one canceled event plus the new event.
 
 | Field ID | Meaning |
 |---|---|
@@ -58,7 +58,7 @@ Booleans and empty values come back as text (`"true"`, `"false"`, `""`). Calendl
 
 ## Pipedrive (`pipedrive`)
 
-Current CRM records, not filtered by the dates (pass the week anyway). The connected user's visibility settings and permissions apply. Datapipe reads up to 20,000 rows per dataset and returns an error rather than a partial list above that (from code).
+Current CRM records, not filtered by the dates (pass the week anyway). The connected user's visibility settings and permissions apply. Datapipe reads up to 20,000 rows per dataset and returns an error rather than a partial list above that.
 
 ### Dataset `persons`
 
@@ -99,7 +99,7 @@ Every field in one call must come from the same dataset, or the read fails with 
 
 `stages.id`, `stages.name`, `stages.pipeline_id`, `stages.order_nr`: to show the new-deal stage by name on the first run.
 
-## Change actions (from code; confirm with `list_change_actions`)
+## Change actions
 
 | Action | Record | What it sets |
 |---|---|---|

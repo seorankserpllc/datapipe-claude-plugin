@@ -1,6 +1,6 @@
 # Fields for this job
 
-Search Console was checked with `list_fields` and `query_data` on the Sample project on 2026-12-03. WordPress and PageOptimized aren't in the Sample project: their fields were checked only in Datapipe's production code (`catalogs/fields/wordpress.json`, `lib/pageoptimized-datasets.ts`). Call `list_fields` at the start of each run anyway and follow what it returns; if an ID below has changed, use the new one and mention it in the data notes.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## Search Console (`search-console`)
 
@@ -65,7 +65,7 @@ Google allows 2,000 inspections per property per day. If the quota is reached, D
 
 Other datasets you may need: `sitemaps` (`sitemap.path`, `sitemap.lastDownloaded`, `sitemap.errors`) to name the sitemap before proposing a resubmission, and `sites` (`site.siteUrl`) for the same-site check.
 
-## WordPress (`wordpress`), datasets `posts` and `pages` (checked in code only)
+## WordPress (`wordpress`), datasets `posts` and `pages`
 
 A current inventory; report dates don't filter it, but `start` and `end` are still required.
 
@@ -81,7 +81,7 @@ A current inventory; report dates don't filter it, but `start` and `end` are sti
 
 Pages use the same names with `pages.`. Inputs: `postId` or `postSlug` read one item; `postSearch` finds every post whose content contains a text or link, which is how to find posts that already link to a URL.
 
-## PageOptimized (`pageoptimized`), checked in code only
+## PageOptimized (`pageoptimized`)
 
 Reads return what the last stored audit holds; Datapipe never starts a crawl by reading. If the data source covers several projects, pass `pageOptimizedProject` (name, domain or ID).
 

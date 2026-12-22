@@ -1,6 +1,6 @@
 # Fields for this job
 
-Search Console and GA4 checked against Datapipe on 2026-12-03 (Sample project). WordPress checked only from the production code and field catalog, because the Sample project has no WordPress data source. Call `list_fields` at the start of each run anyway and follow what it returns; if an ID below has changed, use the new one and mention it in the data notes.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## Search Console (`search-console`), dataset `web`
 
@@ -85,7 +85,7 @@ Seen on 2026-12-03; they don't happen with connected accounts, but a run on the 
 - Search Console ignores `searchFilters`: with a filter it returns paths instead of full URLs and repeats the path in the `request.dimensionFilters` column. Normalize paths the same way.
 - Search Console Sample pages (outdoor gear shop) and GA4 Sample pages overlap only on a few paths: only `/` has a GA4 organic row, so the same-site check above fails. On the Sample project, note that in the data notes as a Sample data quirk and go on to step 4 instead of stopping.
 
-## WordPress (`wordpress`), datasets `pages` and `posts` (checked from code)
+## WordPress (`wordpress`), datasets `pages` and `posts`
 
 Current content, not filtered by report dates; `start` and `end` are still required. Read one item with `postSlug` (the last part of the path, such as `pricing` for `/pricing/`) or `postId`.
 
@@ -106,7 +106,7 @@ Current content, not filtered by report dates; `start` and `end` are still requi
 
 Check that `link` matches the Search Console URL before reviewing; two items can share a slug under different parents.
 
-## Changes (checked from code)
+## Changes
 
 | Action | Use | Notes |
 |---|---|---|

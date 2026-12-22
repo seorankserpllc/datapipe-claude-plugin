@@ -1,6 +1,6 @@
 # Fields for this job
 
-Shopify fields were checked with `list_fields` and `query_data` on the Sample project on 2026-12-03. Google Sheets isn't in the Sample project, so it was checked only from the production code (`lib/connect/live.ts` for reads, `lib/connect/google-sheets-full-writes.ts` for changes). Call `list_fields` at the start of each run anyway and follow what it returns.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## Shopify (`shopify`)
 
@@ -65,7 +65,7 @@ The `orders_graphql` dataset counts units per order but has no SKU, so per-SKU s
 
 Filter rows by `created_at` yourself: the read is meant to cover the dates asked for, but the Sample project returned 8 cancelled orders from May to October with SKUs (`NW-…`) that aren't in the Sample catalog (`FW-…`). That is the "orders don't line up with the catalog" case in step 4: pre-launch sales can't be counted on the Sample project. Shopify normally returns about the last 60 days of orders, enough for a 28-day window.
 
-## Google Sheets (`google-sheets`), checked from code only
+## Google Sheets (`google-sheets`)
 
 - `list_fields` lists each tab as a dataset `sheet:<sheet ID>` and each column as `sheet:<sheet ID>:<column position>`, named by the header in row 1 with its letter, such as `SKU (A)`. Pick columns from one tab per read. Dates don't filter Sheets reads, but `start` and `end` are required: use today for both.
 

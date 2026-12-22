@@ -1,8 +1,8 @@
 # Fields for this job
 
-Search Console checked against Datapipe on 2026-12-03 (Sample project). WordPress and Google Sheets checked only from the production code and field catalogs, because the Sample project has neither data source. The Bing Webmaster Tools change was confirmed with `list_change_actions` on the Sample project (listed, switched off there). Call `list_fields` at the start of each run anyway and follow what it returns.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
-## Google Sheets (`google-sheets`), the facts tab (checked from code)
+## Google Sheets (`google-sheets`), the facts tab
 
 One Google Sheets data source is one spreadsheet. `list_fields` lists its tabs and columns; read the facts tab's columns, or read `values` with `sheets.properties.title` and keep the facts tab (the first row names the columns). Rows come back without the header, so the first data row is sheet row 2: count rows from there, and use that number as the record for `google-sheets.row.cells`.
 
@@ -16,7 +16,7 @@ Expected columns (names may differ; match by meaning and say which column you us
 | `last_audited` | Date of the last search for this row |
 | `owner` | Who decides what is true |
 
-## WordPress (`wordpress`), datasets `posts` and `pages` (checked from code)
+## WordPress (`wordpress`), datasets `posts` and `pages`
 
 Current content, not filtered by report dates; `start` and `end` are still required (any day works).
 
@@ -73,7 +73,7 @@ Dates are in Pacific time; end three days ago. A range can be at most 120 days, 
 
 Copy `find` from `Content (raw)` character for character. A replacement whose `find` doesn't appear exactly once is refused, which is the protection you want: never switch `match` to every match.
 
-## Changes (checked from code; Bing also on the Sample project)
+## Changes
 
 | Action | Fields | Notes |
 |---|---|---|

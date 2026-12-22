@@ -1,8 +1,6 @@
 # Fields for this job
 
-Checked on 2026-12-03. Call `list_fields` at the start of each run anyway and follow what it returns.
-
-WooCommerce was read live on the "Sample project" (Sample data). The Sample project has no Stripe, so Stripe field IDs come from `list_fields` (Datapipe lists them without a connection) and how they're read was checked in the production read code. Behavior of the WooCommerce Stripe plugin and of Stripe refunds was checked against Stripe's documentation and the plugin's public support answers.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## Limits that apply to every read
 
@@ -114,7 +112,7 @@ Parse `charge.metadata` as JSON and read the order key. The plugin's value is te
 
 Only for charges without the order key: `payment_intent.id`, `payment_intent.metadata`, `payment_intent.created`. Stripe copies a payment's metadata to its charge once, when the charge is created; later changes stay on the payment.
 
-## Change actions (from the production code)
+## Change actions
 
 - `woocommerce.order.comment`: record is the numeric order ID; fields `note` and `visibility` (`private` for staff only, `customer` emails the customer immediately). Notes can't be edited afterwards. Switched off in the Sample project.
 - `google-sheets.row.append`: record `new`; adds a row after the table in the exceptions tab. Formulas are never written.

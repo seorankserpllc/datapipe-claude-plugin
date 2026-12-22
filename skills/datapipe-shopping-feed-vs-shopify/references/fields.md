@@ -1,8 +1,8 @@
 # Fields for this job
 
-Shopify fields were checked with `list_fields` and `query_data` on the Sample project on 2026-12-03. Merchant Center isn't in the Sample project, so its fields were checked only from the production code (`lib/merchant-datasets.ts`, `lib/connect/merchant.ts`). Call `list_fields` at the start of each run anyway and follow what it returns; if an ID below has changed, use the new one and mention it in the data notes.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
-## Merchant Center (`merchant-center`), checked from code only
+## Merchant Center (`merchant-center`)
 
 ### Dataset `product_status`
 
@@ -50,9 +50,9 @@ A product with no performance row had no impressions in the period: give it 0 cl
 
 One row per issue on a product right now: `item_issues.offer_id`, `item_issues.title`, `item_issues.status`, `item_issues.issue`, `item_issues.issue_code`, `item_issues.attribute` (the product attribute, such as price or availability), `item_issues.severity`, `item_issues.disapproved_countries`, `item_issues.demoted_countries`, `item_issues.resolution`. Use it for the issue text; the `issues` count alone doesn't say what's wrong.
 
-Each Merchant Center dataset stops at 20,000 rows with an error rather than a partial answer. Merchant Center is read-only in Datapipe; no change actions were found for it in the production code.
+Each Merchant Center dataset stops at 20,000 rows with an error rather than a partial answer. Merchant Center is read-only in Datapipe.
 
-## Shopify (`shopify`), checked live on the Sample project
+## Shopify (`shopify`)
 
 All four datasets are the store's current records; the report dates don't filter them.
 
@@ -97,7 +97,7 @@ All four datasets are the store's current records; the report dates don't filter
 
 Check that every row's `location.id` is the one you asked for. In the Sample data, asking for the second location returned the first location's rows; on a live store Datapipe refuses a mismatched answer, but the check costs nothing.
 
-## Changes (checked with `list_change_actions` on the Sample project and in the production code)
+## Changes
 
 - `shopify.variant.price`: record is the variant's numeric ID; fields `price` and `compare_at_price` (a number such as `149.00`; an empty compare-at removes it).
 - `shopify.variant.inventory`: record is the variant's numeric ID; fields `location_id` (the location's numeric Legacy ID) and `quantity` (the new available quantity). If Shopify's count changed after the read, nothing is changed.

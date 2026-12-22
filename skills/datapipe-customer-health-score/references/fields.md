@@ -1,6 +1,6 @@
 # Fields for this job
 
-None of this job's data sources (Stripe, PostHog, Zendesk, HubSpot, Google Sheets, Asana) is in the Sample project, so every field below was checked only from the production code on 2026-12-03: `catalogs/fields/stripe.json` and `lib/connect/live.ts` (Stripe), `lib/posthog-datasets.ts` (PostHog), `lib/zendesk-datasets.ts` and `lib/support-datasets.ts` (Zendesk), `lib/hubspot-datasets.ts` (HubSpot), and the write modules for HubSpot, Asana and Google Sheets. Call `list_fields` at the start of each run and follow what it returns; if an ID below differs, use the new one and mention it in the data notes.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## Stripe (`stripe`), dataset `invoice`
 
@@ -77,7 +77,7 @@ Current companies: `companies.id` (record ID for changes), `companies.name`, `co
 
 Each tab is a dataset `sheet:<sheet ID>` with columns `sheet:<sheet ID>:<position>` named by the row 1 header. Numbers come back as numbers, dates as the text the sheet shows. Expected columns: week ending, domain, account, score, band, billing, usage, support, rules version. Storing the three levels (`ok`, `watch`, `risk`) lets a later run rescore a week if only the weights change.
 
-## Changes (checked in the production code)
+## Changes
 
 - `hubspot.company.fields`: sets company properties the owner picked on the Changes page; record is the company ID. `list_change_actions` names the allowed properties (for example `health_status`, `health_reason`). A dropdown accepts only its options.
 - `asana.task.create`: record `new`; fields include `name`, `notes`, `due_on` and `assignee` (a numeric Asana user ID, or empty).

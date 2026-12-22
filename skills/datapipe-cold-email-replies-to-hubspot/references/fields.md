@@ -1,6 +1,6 @@
 # Fields for this job
 
-Checked on 2026-12-03. The dataset and field IDs below come from `list_fields` on Datapipe. None of Instantly, lemlist, Smartlead and HubSpot is in the Sample project, so no rows could be read there: the read behavior (time zone, labels, limits) and the change actions were checked in Datapipe's production code and are marked "from code". Call `list_fields` at the start of each run anyway and follow what it returns; if an ID below has changed, use the new one and mention it in the data notes.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## Instantly (`instantly`), dataset `replied_leads`
 
@@ -11,16 +11,16 @@ One row per lead whose **latest** reply falls in the selected UTC days, newest f
 | `replied_leads.lead_id` | Lead ID (a UUID); the record for `instantly.lead.interest` |
 | `replied_leads.campaign_id` | Campaign ID |
 | `replied_leads.campaign_name` | Campaign name; the key for the campaign owners setting |
-| `replied_leads.lead_email` | Lead email, already lowercased by Datapipe (from code) |
+| `replied_leads.lead_email` | Lead email, already lowercased by Datapipe |
 | `replied_leads.company_name` | Company |
 | `replied_leads.company_domain` | Company domain |
 | `replied_leads.job_title` | Job title |
-| `replied_leads.interest_status` | Interest status as a label (from code): `Interested`, `Meeting booked`, `Meeting completed`, `Won`, `Not interested`, `Out of office`, `Wrong person`, `Lost`, `No show`; `Lead` when nobody labeled the reply; `Custom status N` for a workspace's own statuses |
+| `replied_leads.interest_status` | Interest status as a label: `Interested`, `Meeting booked`, `Meeting completed`, `Won`, `Not interested`, `Out of office`, `Wrong person`, `Lost`, `No show`; `Lead` when nobody labeled the reply; `Custom status N` for a workspace's own statuses |
 | `replied_leads.last_reply_at` | Time of the latest reply, ISO UTC |
 | `replied_leads.last_interest_change_at` | When the interest status last changed |
 | `replied_leads.workspace_name` | Workspace, to confirm the right one |
 
-Names, phone numbers and custom variables are left out, so a new contact starts with email, company and job title. Datapipe reads up to 20,000 replied leads per workspace; a bigger workspace returns an error saying so rather than a partial list (from code).
+Names, phone numbers and custom variables are left out, so a new contact starts with email, company and job title. Datapipe reads up to 20,000 replied leads per workspace; a bigger workspace returns an error saying so rather than a partial list.
 
 ```json
 {"project": "<project>", "source": "instantly", "level": "replied_leads",
@@ -33,18 +33,18 @@ Names, phone numbers and custom variables are left out, so a new contact starts 
 
 ## lemlist (`lemlist`), dataset `replied_leads`
 
-One row per lead **and campaign** with an email or LinkedIn reply created in the selected UTC days (from code: Datapipe reads lemlist's `emailsReplied` and `linkedinReplied` activities in the window), newest reply first. A lead in two campaigns gives two rows; combine them by email.
+One row per lead **and campaign** with an email or LinkedIn reply created in the selected UTC days (Datapipe reads lemlist's `emailsReplied` and `linkedinReplied` activities in the window), newest reply first. A lead in two campaigns gives two rows; combine them by email.
 
 | Field ID | Meaning |
 |---|---|
 | `replied_leads.campaign_id` | Campaign ID, starts with `cam_` |
 | `replied_leads.campaign_name` | Campaign name |
 | `replied_leads.lead_id` | Lead ID, starts with `lea_`; the record for `lemlist.lead.interest` is `<campaign ID>-<lead ID>` |
-| `replied_leads.lead_email` | Lead email, lowercased (from code); empty for a LinkedIn reply from a lead with no email |
+| `replied_leads.lead_email` | Lead email, lowercased; empty for a LinkedIn reply from a lead with no email |
 | `replied_leads.company_name` | Company |
 | `replied_leads.channel` | `Email`, `LinkedIn` or `Email and LinkedIn` |
 | `replied_leads.last_reply_at` | Latest reply in the window, ISO UTC |
-| `replied_leads.lead_state` | The lead's current state in the campaign, as a label (from code): `Interested`, `Not interested`, `Meeting booked`, `Opportunity created`, `Replied`, `Replied by email`, `Replied on LinkedIn`, `Bounced`, `Unsubscribed`, `Paused` and others such as `Contacted` or `Email opened` |
+| `replied_leads.lead_state` | The lead's current state in the campaign, as a label: `Interested`, `Not interested`, `Meeting booked`, `Opportunity created`, `Replied`, `Replied by email`, `Replied on LinkedIn`, `Bounced`, `Unsubscribed`, `Paused` and others such as `Contacted` or `Email opened` |
 | `replied_leads.team_name` | Team, to confirm the right one |
 
 No job title or names. Up to 365 days per read.
@@ -60,14 +60,14 @@ No job title or names. Up to 365 days per read.
 
 ## Smartlead (`smartlead`), dataset `replied_leads`
 
-One row per lead **and campaign** for leads who have replied and have campaign activity after the window's first day (from code: Datapipe asks Smartlead for `emailStatus=is_replied` with `event_time_gt` = the start day). There is no reply date, so this can include a lead who replied before the window and was emailed again inside it; the HubSpot match is the same either way. Draft and child campaigns are left out.
+One row per lead **and campaign** for leads who have replied and have campaign activity after the window's first day (Datapipe asks Smartlead for `emailStatus=is_replied` with `event_time_gt` = the start day). There is no reply date, so this can include a lead who replied before the window and was emailed again inside it; the HubSpot match is the same either way. Draft and child campaigns are left out.
 
 | Field ID | Meaning |
 |---|---|
 | `replied_leads.campaign_id` | Campaign ID, a number |
 | `replied_leads.campaign_name` | Campaign name |
 | `replied_leads.lead_id` | Lead ID, a number; the record for `smartlead.lead.category` is `<campaign ID>-<lead ID>` |
-| `replied_leads.lead_email` | Lead email, lowercased (from code) |
+| `replied_leads.lead_email` | Lead email, lowercased |
 | `replied_leads.company_name` | Company |
 | `replied_leads.category` | Lead category as the account names it, such as `Interested` or `Meeting Request`; empty when uncategorized |
 | `replied_leads.category_sentiment` | `Positive`, `Negative` or `Neutral`, from the category's settings |
@@ -75,7 +75,7 @@ One row per lead **and campaign** for leads who have replied and have campaign a
 | `replied_leads.added_at` | When the lead was added to the campaign (not a reply date) |
 | `replied_leads.client_name` | Smartlead client, for agency accounts |
 
-Smartlead's API docs list default categories Interested, Meeting Request, Not Interested, Do Not Contact and Information Request, and accounts add their own (Out Of Office is common), so confirm the interested ones on the first run. Datapipe reads up to 5,000 replied leads per campaign and 300 campaigns, and returns an error rather than a partial list above that (from code).
+Smartlead's API docs list default categories Interested, Meeting Request, Not Interested, Do Not Contact and Information Request, and accounts add their own (Out Of Office is common), so confirm the interested ones on the first run. Datapipe reads up to 5,000 replied leads per campaign and 300 campaigns, and returns an error rather than a partial list above that.
 
 ```json
 {"project": "<project>", "source": "smartlead", "level": "replied_leads",
@@ -88,7 +88,7 @@ Smartlead's API docs list default categories Interested, Meeting Request, Not In
 
 ## HubSpot (`hubspot`), dataset `contacts`
 
-Current contacts, not filtered by the dates (pass the window anyway; `start` and `end` are required). Values come back as HubSpot stores them, not as display labels (from code): lifecycle stage `lead`, `salesqualifiedlead`, `opportunity`, `customer`; Lead status `NEW`, `OPEN`, `IN_PROGRESS`, `OPEN_DEAL`, `UNQUALIFIED` and so on, or the account's own values. Empty values come back as empty text.
+Current contacts, not filtered by the dates (pass the window anyway; `start` and `end` are required). Values come back as HubSpot stores them, not as display labels: lifecycle stage `lead`, `salesqualifiedlead`, `opportunity`, `customer`; Lead status `NEW`, `OPEN`, `IN_PROGRESS`, `OPEN_DEAL`, `UNQUALIFIED` and so on, or the account's own values. Empty values come back as empty text.
 
 | Field ID | Meaning |
 |---|---|
@@ -101,7 +101,7 @@ Current contacts, not filtered by the dates (pass the window anyway; `start` and
 | `contacts.hs_object_id` | Record ID: the record for `hubspot.contact.fields` |
 | `contacts.hs_additional_emails` | Additional emails, separated by semicolons |
 
-The first six are in Datapipe's field list for every account. `hs_object_id` and `hs_additional_emails` are HubSpot's own properties: on a connected account `list_fields` adds the account's properties, including custom ones such as the reply property, and Datapipe requests whatever property names you select (from code). If `list_fields` doesn't show the record ID, you can still create contacts, but list "Contact nobody owns" as recommendations, because an update needs the record ID.
+The first six are in Datapipe's field list for every account. `hs_object_id` and `hs_additional_emails` are HubSpot's own properties: on a connected account `list_fields` adds the account's properties, including custom ones such as the reply property, and Datapipe requests whatever property names you select. If `list_fields` doesn't show the record ID, you can still create contacts, but list "Contact nobody owns" as recommendations, because an update needs the record ID.
 
 Pick fields from one object only (contacts); mixing contacts and deals in one read fails with "Choose one HubSpot object per report."
 
@@ -113,9 +113,9 @@ Pick fields from one object only (contacts); mixing contacts and deals in one re
  "start": "2026-11-20", "end": "2026-12-03"}
 ```
 
-Datapipe reads up to 20,000 contacts. A larger account returns an error saying there are more records than it reads, not a partial list (from code). Report it and stop the matching.
+Datapipe reads up to 20,000 contacts. A larger account returns an error saying there are more records than it reads, not a partial list. Report it and stop the matching.
 
-## Change actions (from code; confirm with `list_change_actions`)
+## Change actions
 
 | Action | Record | What it sets |
 |---|---|---|

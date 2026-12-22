@@ -1,6 +1,6 @@
 # Fields for this job
 
-Search Console and GA4 were checked with `list_fields` and `query_data` on the Sample project on 2026-12-03. WordPress and Google Sheets aren't in the Sample project: their fields and actions were checked only in Datapipe's production code (`catalogs/fields/wordpress.json`, `lib/write-actions.ts`). Call `list_fields` at the start of each run anyway and follow what it returns; if an ID below has changed, use the new one and mention it in the data notes.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## Search Console (`search-console`), dataset `web`
 
@@ -56,7 +56,7 @@ Days follow the property time zone, which Datapipe doesn't return. Filters run i
 
 Keep only rows whose channel is Organic Search, in case the filter wasn't applied.
 
-## WordPress (`wordpress`), datasets `posts` and `pages` (checked in code only)
+## WordPress (`wordpress`), datasets `posts` and `pages`
 
 A current inventory; report dates don't filter it, but `start` and `end` are still required. Read one item with `postSlug` (the last part of the URL path) on `posts`, then on `pages` if nothing comes back; if several match, keep the one whose `link` matches the URL.
 
@@ -71,7 +71,7 @@ A current inventory; report dates don't filter it, but `start` and `end` are sti
 
 Pages use `pages.` with the same names.
 
-## Changes (checked in code only)
+## Changes
 
 | Action | Fields |
 |---|---|

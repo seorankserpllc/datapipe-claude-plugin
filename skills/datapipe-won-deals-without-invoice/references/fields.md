@@ -1,8 +1,6 @@
 # Fields for this job
 
-Checked on 2026-12-03. Call `list_fields` at the start of each run anyway and follow what it returns.
-
-The "Sample project" has neither Pipedrive nor Stripe, so no live read was possible. Field IDs below come from `list_fields` (Datapipe lists both without a connection); how they're read (paging, limits, date filters, units) was checked in the production read code, and Stripe's invoice fields against Stripe's API reference.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## Limits that apply to every read
 
@@ -95,7 +93,7 @@ The read filters by **creation time in UTC days**, `start` 00:00:00 to `end` 23:
 
 Metadata values are text: compare `"9101"` with the deal ID as text, trimmed.
 
-## Change actions (from the production code)
+## Change actions
 
 - `pipedrive.deal.activity`: record is the deal ID; fields `subject`, `type` (activity type key such as `task` or `call`), `due_date`, `note`. Assigned to the connected Pipedrive user; no attendees, so nobody gets an invitation.
 - `pipedrive.deal.note`: record is the deal ID; field `content`. Written as the connected user; followers may see it.

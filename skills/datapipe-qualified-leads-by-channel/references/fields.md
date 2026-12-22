@@ -1,6 +1,6 @@
 # Fields for this job
 
-Google Ads, Meta Ads, LinkedIn Ads and GA4 checked against Datapipe on 2026-12-03 (Sample project). HubSpot and Google Sheets checked only from the production code and field catalogs, because the Sample project has neither data source. Call `list_fields` at the start of each run anyway and follow what it returns; if an ID below has changed or a field below is missing, use what `list_fields` shows and mention it in the data notes.
+Call `list_fields` at the start of each run and use the IDs it returns. If one differs from this file, say so in the data notes.
 
 ## Google Ads (`google-ads`), dataset `campaigns`
 
@@ -83,7 +83,7 @@ Days follow the property time zone (a setting Datapipe doesn't return). Up to 1,
 
 Keep only rows whose `eventName` is the lead event, even when filtered. Lowercase and trim source and medium before mapping. `eventCount` counts events, not people.
 
-## HubSpot (`hubspot`), dataset `contacts` (checked from code)
+## HubSpot (`hubspot`), dataset `contacts`
 
 Datapipe reads every current contact (100 per page, up to 20,000; above that the read fails with "too many records" rather than returning part). Report dates don't filter it, but `start` and `end` are still required and may span at most 120 days: pass the cohort month. Values come back as HubSpot stores them, so expect internal codes.
 
@@ -105,11 +105,11 @@ As of 2026-12-03 the production field list for contacts has no record ID and no 
 
 Original source can be changed by hand on a contact, which clears its drill-downs.
 
-## Google Sheets (`google-sheets`), optional (checked from code)
+## Google Sheets (`google-sheets`), optional
 
 One data source is one spreadsheet. Use `list_fields` for the tab's columns. Data rows start at sheet row 2.
 
-## Changes (checked from code)
+## Changes
 
 | Action | Fields | Notes |
 |---|---|---|
