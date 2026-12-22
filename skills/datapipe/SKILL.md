@@ -1,6 +1,6 @@
 ---
 name: datapipe
-description: Read live numbers from the business tools connected in Datapipe, and make allowed changes in them. Use for any question about website traffic, Google Analytics, Search Console, rankings, Google Ads, Meta Ads, LinkedIn Ads, social media, Shopify, Stripe, HubSpot, CRM deals, email marketing, support tickets or WordPress content, for reports and comparisons across tools or clients, and for scheduled checks. Start here when someone asks how a site, campaign, store or client is doing, even if they don't mention Datapipe.
+description: Read live numbers from the business tools connected in Datapipe, and make allowed changes in them. Use for any question about website traffic, Google Analytics, Search Console, rankings, Google Ads, Meta Ads, LinkedIn Ads, social media, Shopify, Stripe, HubSpot, CRM deals, email marketing, support tickets or WordPress content, for reports and comparisons across tools or clients, and for scheduled checks. Also use when someone asks how a site, campaign, store or client in their Datapipe projects is doing.
 ---
 
 # Datapipe
@@ -38,6 +38,8 @@ Read `references/datapipe-tools.md` before the first change, or when a read fail
 Some connections have fewer tools. If one is missing, say what you can't do and carry on with the rest.
 
 ## Before you change anything
+
+Changes are real: depending on what the owner allows, they can send messages, publish, delete, cancel a subscription or booking, spend from an ad account or change someone's access.
 
 Call `list_change_actions` first. If the change is turned off, follow `switchedOffNote`: it says whether this person can turn it on or needs to ask a manager. Then show the record, the field, the value now and the new value, and wait for a yes. Then say whether the change is live or waiting for approval. Never refund, charge or move money.
 

@@ -24,7 +24,7 @@ These rules apply to every run.
 4. Wait for a yes before `propose_change`. On a scheduled run, propose only what the settings allow.
 5. `succeeded` is live: read the record again to confirm. `pending` is waiting for approval: don't retry. On an error, report it and move on.
 
-Never refund, invoice, pay or move money.
+Changes are real: they can send messages, publish, delete, cancel, spend or change access. Never refund, invoice, pay or move money in this job.
 
 ## Failures and Sample data
 
