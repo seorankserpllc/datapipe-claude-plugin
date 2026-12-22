@@ -25,11 +25,11 @@ Expected columns (the example tab on the use case page uses these headers; map y
  "start": "2026-11-30", "end": "2026-11-30"}
 ```
 
-The dates don't filter a sheet; pass today. If the project has several Google Sheets connections (one per spreadsheet), pass the `connectionId` of the one with the quota tab.
+The dates don't filter a sheet; use today for both. If the project has several Google Sheets connections (one per spreadsheet), pass the `connectionId` of the one with the quota tab.
 
 ## Pipedrive (`pipedrive`)
 
-Current CRM records, not filtered by the dates (pass today anyway). The connected user's visibility settings and permissions apply, so a rep's deals that user can't see are missing from the read; mention it if a rep's numbers look far too low. Datapipe reads up to 20,000 rows per dataset and returns an error rather than a partial list above that (from code). Amounts keep each deal's currency.
+Current CRM records, not filtered by the dates (use today for both). The connected user's visibility settings and permissions apply, so a rep's deals that user can't see are missing from the read; mention it if a rep's numbers look far too low. Datapipe reads up to 20,000 rows per dataset and returns an error rather than a partial list above that (from code). Amounts keep each deal's currency.
 
 ### Datasets `deals_v2` and `archived_deals`
 

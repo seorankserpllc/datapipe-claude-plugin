@@ -20,4 +20,8 @@ Build a report in Datapipe Report Studio from the same conversation, and see or 
 2. Install this plugin and sign in to Datapipe.
 3. Ask a question about your data, or ask Claude to run one of the skills.
 
+## Data it sends
+
+The skills are instructions for Claude and run no code on your computer. When Claude uses the connector, it sends the request (such as the project, data source, dates and fields, or the change you approved) to Datapipe at trydatapipe.com, which reads or updates the connected tool and returns the result. You sign in to Datapipe in your browser, and the plugin holds no keys or passwords. Privacy policy: https://trydatapipe.com/legal/privacy
+
 Help: https://trydatapipe.com/docs?guide=ai-and-mcp

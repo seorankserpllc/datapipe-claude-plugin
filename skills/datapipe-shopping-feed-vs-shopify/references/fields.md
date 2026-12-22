@@ -6,7 +6,7 @@ Shopify fields were checked with `list_fields` and `query_data` on the Sample pr
 
 ### Dataset `product_status`
 
-One row per product in the account right now. Report dates don't apply, but `start` and `end` are still required: pass today.
+One row per product in the account right now. Report dates don't apply, but `start` and `end` are still required: use today for both.
 
 | Field ID | Meaning |
 |---|---|

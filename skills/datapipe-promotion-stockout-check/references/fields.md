@@ -67,7 +67,7 @@ Filter rows by `created_at` yourself: the read is meant to cover the dates asked
 
 ## Google Sheets (`google-sheets`), checked from code only
 
-- `list_fields` lists each tab as a dataset `sheet:<sheet ID>` and each column as `sheet:<sheet ID>:<column position>`, named by the header in row 1 with its letter, such as `SKU (A)`. Pick columns from one tab per read. Dates don't filter Sheets reads, but `start` and `end` are required: pass today.
+- `list_fields` lists each tab as a dataset `sheet:<sheet ID>` and each column as `sheet:<sheet ID>:<column position>`, named by the header in row 1 with its letter, such as `SKU (A)`. Pick columns from one tab per read. Dates don't filter Sheets reads, but `start` and `end` are required: use today for both.
 
 ```json
 {"project": "<project>", "source": "google-sheets", "level": "sheet:0",

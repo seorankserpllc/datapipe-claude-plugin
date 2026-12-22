@@ -75,7 +75,7 @@ Quirks from the read code:
 
 - Column reads drop blank rows, so a row's position in the result is not its Sheet row number when the tab has blank rows. Before proposing a cell change, read the spreadsheet once with the `values` field (dataset `account`, one result per tab, every row including blank ones) and count from row 1, then match the row by its date, label and amount.
 - Column reads (`sheet:<sheetId>:<column>`) return numbers unformatted and dates as text in the cell's own date format (from code: `valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=FORMATTED_STRING`). Read dates as written (`2026-12-01`, `12/1/2026`) and say which format you assumed if day and month could be swapped. A date column formatted as a plain number comes back as a Google Sheets serial day (days since 1899-12-30, so `46357` is 2026-12-01): convert it. `list_fields` may show a date column as a metric. The `values` field (dataset `account`) returns every cell as the text the Sheet shows, dates included.
-- Dates don't filter Sheets reads, but `start` and `end` are required: pass today.
+- Dates don't filter Sheets reads, but `start` and `end` are required: use today for both.
 
 ### Expected plan layout
 

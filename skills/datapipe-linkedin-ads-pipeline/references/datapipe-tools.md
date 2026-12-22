@@ -2,15 +2,6 @@
 
 Every Datapipe skill reads and changes data only through the Datapipe connector. These are the rules that keep a run correct and safe. They apply to all Datapipe skills.
 
-## Contents
-- Tools you'll use
-- Pick the project first
-- Check the data sources before reading
-- Reading data
-- Proposing changes
-- When something is missing or fails
-- Sample data
-
 ## Tools you'll use
 
 | Tool | Use it to |
@@ -22,8 +13,6 @@ Every Datapipe skill reads and changes data only through the Datapipe connector.
 | `list_change_actions` | See which changes this person may make, the exact fields each one sets, and whether it applies right away or waits for approval. |
 | `list_change_requests` | See recent changes and their status, so you never propose the same change twice. |
 | `propose_change` | Make one change: `connectionId`, `action`, `recordId` (or `new`), `changes`. |
-
-If the tool names in your environment carry a prefix (for example `datapipe:query_data`), use them the same way.
 
 ## Pick the project first
 
@@ -68,7 +57,7 @@ Money stays with people: never refund, invoice, pay or move money, even if a cha
 
 ## When something is missing or fails
 
-Name the data source, say what failed in one plain sentence, skip only the steps that depend on it, and finish the rest. A half-finished, honest report is useful; a complete-looking report built on a guess is harmful.
+Name the data source, say what failed in one plain sentence, skip only the steps that depend on it, and finish the rest.
 
 ## Sample data
 
