@@ -5,106 +5,58 @@ description: Match WooCommerce refunds to Stripe refunds by order number through
 
 # WooCommerce refunds vs Stripe refunds
 
-A WooCommerce refund and a Stripe refund are separate records. Staff can record a refund in the store without sending money, someone can refund in the Stripe dashboard while the store never hears about it, and a refund can fail at the customer's bank after the store shows it as done. Each system looks fine on its own. A customer still waiting for money becomes a chargeback, and a refund the store doesn't know about overstates sales. This job pairs every refund across the two systems by order number and lists what doesn't pair, with who should act.
-
-Before the first tool call, read `references/datapipe-tools.md`. It covers choosing the project, reading safely and proposing changes, and every step below depends on it. Field IDs and the date handling are in `references/fields.md`.
+Pairs refunds by order, to find customers still waiting for money and unrecorded refunds.
 
 ## Settings
+- WooCommerce store, Stripe (the account the store's plugin uses): the only one of each, or ask.
+- Stripe payment methods: values starting with `stripe`. First run: list values with order counts and ask.
+- Order key: `order_id` in charge metadata. Confirm from five charges.
+- Window: last 14 complete days, store time.
+- Exceptions sheet: none.
+- Scheduled changes: none, or sheet rows if a sheet is set.
 
-| Setting | Default | Why it matters |
-|---|---|---|
-| Project | the only project, or ask | Keeps one store's records apart from another's. |
-| WooCommerce store, Stripe account | the only connection of each, or ask | The Stripe account must be the one the store's Stripe plugin uses. |
-| Stripe payment methods | WooCommerce payment method values starting with `stripe` | Only orders paid through Stripe can have a Stripe refund. Confirm on the first run from the values the orders show. |
-| Order key | `order_id` in the charge metadata | Where the Stripe plugin writes the store order. Matched against both the order ID and the order number. |
-| Review window | the last 14 complete days, store time | Weekly runs overlap by a week, so a refund copied late still gets checked. |
-| Exceptions sheet | none | A Google Sheets tab that keeps open exceptions between runs, so an unfixed one stays on the list after it leaves the window. |
-| Changes on a scheduled run | none, or exceptions sheet rows if a sheet is set | Order notes are proposed in chat runs only. |
+Scheduled runs never ask. If project is missing, say so in one line and stop.
 
-**First run with someone in the chat:** confirm the project and accounts, list every payment method value in the orders with its order count and ask which are Stripe, show five charges' metadata so the order key is confirmed, and use defaults for the rest. End with the settings line.
-
-**Scheduled run:** never ask questions. If the project is missing, stop and reply with one line naming it and the settings-line format. Everything else has a default.
+Run the Datapipe WooCommerce vs Stripe refund check. Settings: project; WooCommerce; Stripe; Stripe payment methods; order key; exceptions sheet; scheduled changes.
 
 ## Steps
+1. Both are required. If Stripe is missing: give the add link and only the store's refund count and total (first run: payment methods too). No tables, refund details or exceptions; never judge from one system.
+2. Read `woocommerce`, 120 days per read at most:
+   - `refund_events` for the window: `id, parent_id` (order ID), `amount` (positive, currency units), `currency, reason, refunded_by` (0 = no user), `refunded_payment` (gateway flag, text "true"/"false"), `date_created` (store time), `date_created_gmt`. The two times give the store offset per row.
+   - `account` (orders), last 120 days: `id, number, status, payment_method, total, currency, date_created`. If missing, read the 120 days before.
+   Keep Stripe-paid orders; count the rest. No payment methods: match all, say so.
+3. Read `stripe` by creation time, UTC, one dataset per read, 20,000 row cap. Amounts are in cents (JPY is whole units); times are Unix seconds.
+   - `refund`, one day either side of the window: `id, charge, payment_intent, amount, currency, status, reason, failure_reason, created`.
+   - `charge`, last 120 days, further back if needed: `id, payment_intent, amount, amount_refunded, currency, created, description, metadata`.
+   - `payment_intent` (`id, metadata`), only for charges without the order key.
+   Compare in cents: store amount x 100, rounded.
+4. Find each Stripe refund's order: key in charge metadata, then payment metadata, then an order number in the description ("matched by description"). Check it against both order `id` and `number`. Never match by amount or date alone. None: outside the store. Not in WooCommerce: order not found.
+5. Within an order, pair same amount and currency, closest time first. Unpaired refunds with equal totals per side: "split differently", paired. Before calling one one-sided, look past the window. Store refund: compare the charge's `amount_refunded` with refunds read. Stripe refund: read `order_refunds` with `orderId`; use rows only if `parent_id` matches.
+6. List exceptions in this order:
+   1. Store says sent, none in Stripe: flag true, nothing refunded on the charge. The customer may be owed money.
+   2. Recorded in WooCommerce only: flag false, no Stripe refund. May be store credit or cash; ask the manager.
+   3. Stripe refund `failed` or `canceled`: say why in plain words. The store has the money back; the customer hasn't got it.
+   4. Refunded in Stripe only: succeeded, no store refund. Store sales still count it. Several on the same days suggest the webhook; name the days.
+   5. Stuck: `pending` or `requires_action` over 3 days.
+   6. Outside the store; order not found; amounts or currencies differ.
+   Unpaired refunds under 24 hours old: "too recent". A false flag that pairs is matched.
+   If a sheet is set, read it first: mark known ones "seen before" with first date; keep open rows until a pairing or note closes them.
+7. Changes:
+   - `google-sheets.row.append` (record `new`), per new exception: order, amount, list, first seen, Stripe refund ID, status "open".
+   - `woocommerce.order.comment` (order ID): `note`, `visibility` `private`. Chat only, after the store team says what happened. Never `customer`: that emails them at once.
 
-### 1. Check sources and dates
-
-Call `list_sources`. WooCommerce and Stripe are both required. If Stripe is missing, report how many WooCommerce refunds the window holds and their total, give the add link, and stop the matching there: a store refund can only be called "never reached Stripe" after Stripe has been read. Never list refunds as exceptions from one system alone, and leave out per-refund details such as the gateway flag, which would read as a verdict. On a first run with someone in the chat, also read the orders (step 2) to list the payment method values for the settings, and end with the settings line, Stripe left as the placeholder.
-
-### 2. Read WooCommerce
-
-- Refund events by date for the window: refund ID, order ID, amount, currency, reason, refunded by, gateway flag, created (store time) and created (UTC). Refunds are selected by their own date, so they include refunds on older orders. The two timestamps give the store's offset from UTC per row; use them instead of guessing a time zone.
-- Orders created in the last 120 days: order ID, number, status, payment method, total, currency. If a refund's order isn't there, read the 120 days before; if it still isn't found, list it under "order not found".
-
-Keep refunds whose order uses a Stripe payment method. Count the rest (PayPal, cash on delivery) in the data notes only. If payment methods come back empty, say the Stripe orders can't be told apart and match every refund, labeling the report so.
-
-### 3. Read Stripe
-
-- Refunds created from one UTC day before the window to one day after: refund ID, charge, payment intent, amount, currency, status, reason, failure reason, created.
-- Charges created in the last 120 days: charge ID, payment intent, amount, amount refunded, currency, created, description, metadata. Read further back for any refund whose charge isn't found.
-- Payments (`payment_intent`) only for charges with no order key in their metadata: Stripe copies payment metadata to the charge once, when it's created, so a key added later lives only on the payment.
-
-Stripe amounts are in cents; WooCommerce amounts are in currency units. Compare in cents (WooCommerce amount × 100, rounded).
-
-### 4. Match
-
-For each Stripe refund, find its order: the order key in the charge metadata, then in the payment's metadata, then an order number in the charge description (for example "Order 4127"), labeled "matched by description". Never match an order by amount or date alone.
-
-- No order found that way: **outside the store** (payment links, invoices, in-person sales).
-- Order found but not in WooCommerce: **order not found**.
-
-Within an order, pair WooCommerce and Stripe refunds with the same amount and currency; with several equal amounts, pair the closest creation times. If unpaired refunds on one order add up to the same total on both sides, pair them as **split differently** and list the split.
-
-Before calling a refund one-sided, check the other side outside the window: for a WooCommerce refund with no Stripe refund, compare the charge's amount refunded with the Stripe refunds you read; for a Stripe refund with no store refund, read that order's refunds (dataset `order_refunds`) and use the rows only if they carry the order ID you asked for.
-
-### 5. Sort the exceptions
-
-In this order of priority:
-
-1. **Store says sent through Stripe, none in Stripe:** gateway flag true, no Stripe refund, charge shows nothing refunded. The plugin call likely failed; the customer may be owed money.
-2. **Recorded in WooCommerce only:** gateway flag false, no Stripe refund. Store credit or cash can be correct and just needs a note; ask the store manager how each customer was paid.
-3. **Stripe refund failed or canceled:** with the failure reason in plain words (`lost_or_stolen_card`: the card was reported lost or stolen). Stripe returned the money to the store's balance, so the customer hasn't got it.
-4. **Refunded in Stripe only:** succeeded in Stripe, no store refund. Sales reports in WooCommerce still count it. Several on the same days point to the plugin's webhook; name the days.
-5. **Stuck:** Stripe status `pending` or `requires_action` for more than 3 days.
-6. **Outside the store**, **order not found**, **amounts or currencies differ**: their own short lists.
-
-Refunds created in the 24 hours before the read go under "too recent" unless already paired: the plugin and webhooks can take minutes to hours, and next week's run checks them again. A store refund made through the Stripe dashboard shows a false gateway flag but pairs normally; count it as matched.
-
-If an exceptions sheet is set, read it first: mark exceptions already on it as "seen before" with the first date, and keep its open rows on the list even after they leave the window, until a pairing or a note in the sheet closes them.
-
-### 6. Changes
-
-Follow the change steps in `references/datapipe-tools.md`; check `list_change_actions` for the exact fields.
-
-- **Exceptions sheet rows** (`google-sheets.row.append`): one per new exception: order, amount, list, first seen, Stripe refund ID, status "open". Allowed on scheduled runs when a sheet is set.
-- **Private order note** (`woocommerce.order.comment`, visibility `private`): only in a chat run, only after the store team says what happened, for example the Stripe refund ID or "store credit issued". Never choose `customer`: WooCommerce emails that note to the customer straight away.
-
-Refunding a customer, recording a refund in WooCommerce, contacting customers and fixing the plugin's webhook stay with the store team. Never refund, even though the actions exist.
+Never refund, though actions exist. Refunds, recording them, contacting customers and fixing the webhook stay with the store team.
 
 ## Output
+Summary; count and amount per list and Paired; a table per list (order, amount, store date, refunded by, reason, flag, Stripe refund ID or failure, seen before); Who does what; Changes; Data notes (windows, offset, Stripe methods, non-Stripe count, matched by description, failures).
+If all paired with succeeded refunds and no list has rows: one line with refunds paired, total and window. First run: end with the settings line; suggest Mondays.
 
-```
-**Refund check, <window>, <currency>** (<project>)
-<One or two sentences: refunds paired, what needs action first and the total at stake.>
+## Working rules
 
-| List | Refunds | Amount |
-(one row per list that has rows, then "Paired" with count and total)
-
-<one table per list with rows: order number, amount, refund date (store time), refunded by user ID, reason, gateway flag, Stripe refund ID or failure reason, seen before>
-
-**Who does what**: the store manager, support or bookkeeper action per list.
-**Changes**: proposed, waiting for approval, done, or recommended.
-**Data notes**: window and store offset, Stripe windows (UTC), row counts, payment methods counted as Stripe, refunds left out as non-Stripe, how many matched by description, anything that failed.
-```
-
-If every refund on a Stripe-paid order paired with a Stripe refund that succeeded and no list has rows, reply with one line: refunds paired, their total and the window.
-
-If Stripe is missing, keep the heading, then: Stripe isn't added with the add link, the store's refund count and total for the window, the payment methods seen (first run), and **Data notes**. No tables.
-
-On a first run, finish with the settings line:
-
-```
-Run the Datapipe WooCommerce vs Stripe refund check. Settings: project <name>; WooCommerce <store>; Stripe <account>; Stripe payment methods <values>; order key <metadata key>; exceptions sheet <tab or none>; scheduled changes <none | exceptions sheet rows>.
-```
-
-Suggest running it every Monday: a refund promised but never sent should reach someone within a week.
+- **Project:** use the one in the settings, or the only one. If there are several, ask; if nobody is in the chat, stop and name the missing setting. Never guess.
+- **Sources:** call `list_sources` once. If one is missing, say so and get the add link from `add_data_source`. If one needs reconnecting, try the read once, then skip what depends on it.
+- **Fields:** call `list_fields` before the first read of a source. If an ID differs from this skill, use the one it returns and say so.
+- **Reads:** use complete days. Never invent a row or fill a gap from another source. If a result looks cut off, split the dates. State the dates, filters and row counts.
+- **Changes:** propose only what `list_change_actions` allows, and skip anything already in `list_change_requests`. Show the record, the current value and the new value, then wait for a yes. On a scheduled run, propose only what the settings allow. `succeeded` is live, `pending` waits for approval; never retry either.
+- **Money:** never refund, invoice, pay or move money.
+- **Sample data:** label it as Sample data and propose no changes there.

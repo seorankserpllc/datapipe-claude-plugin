@@ -1,6 +1,6 @@
 {
   "name": "datapipe",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "description": "Report on Google Analytics, Search Console, Google Ads, Meta Ads, Shopify, HubSpot and the other data sources in your Datapipe projects. With your permission, its connector can also send messages, publish, delete, cancel, change ad budgets, create invoices and orders, and change people's access. Includes 20 skills.",
   "author": {
     "name": "Datapipe",
